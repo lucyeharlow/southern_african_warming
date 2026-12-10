@@ -102,6 +102,7 @@ REGIONS = {
     "omega_sfc": dict(lon=(10.0, 40.0), lat=(-35.0, 10.0)),       # omega300 correlations
     "tropics": dict(lon=(-120.0, 120.0), lat=(-40.0, 40.0)),      # global flux trends
     "tropics_band": dict(lon=(-180.0, 180.0), lat=(-23.5, 23.5)),  # temperature by region
+    "tropics_30": dict(lon=(-180.0, 180.0), lat=(-30.0, 30.0)),    # temperature by level
     "composite": dict(lon=(-20.0, 60.0), lat=(-40.0, 20.0)),     # chi200 composite maps
     "sst_band": dict(lon=(-180.0, 180.0), lat=(-60.0, 60.0)),    # their SST maps
     "global": dict(lon=(-180.0, 180.0), lat=(-90.0, 90.0)),

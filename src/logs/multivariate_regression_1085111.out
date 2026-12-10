@@ -1,0 +1,394 @@
+============================================
+Multivariate regression job
+Job ID: 1085111
+Node: ouce-cn55
+Started: Wed 25 Nov 12:24:58 UTC 2026
+============================================
+--- ERA5 ---
+  era5_t_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 47 files (0 read now, 47 from the cache)
+  merra2_instM_3d_asm_Np_PS_southern_africa: 558 files (0 read now, 558 from the cache)
+  era5_t_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 47 files (0 read now, 47 from the cache)
+  ERA5: sw
+  ERA5: cf
+  merra2_instM_3d_asm_Np_PS_africa_10_40: 558 files (0 read now, 558 from the cache)
+  era5_cloud_layers_max_africa_10_40: 47 files (0 read now, 47 from the cache)
+  ERA5: q850
+  era5_r_africa_10_40_850: 47 files (0 read now, 47 from the cache)
+  era5_q_africa_10_40_850: 47 files (0 read now, 47 from the cache)
+  ERA5: w300
+  era5_w_omega_100-150-200-250-300-400-500-600-700-850-925-1000_m10: 47 files (0 read now, 47 from the cache)
+  ERA5: chi200
+--- MERRA-2 ---
+  merra2_instM_2d_asm_Nx_T2M_southern_africa: 559 files (0 read now, 559 from the cache)
+  merra2_instM_3d_asm_Np_T_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 558 files (0 read now, 558 from the cache)
+  merra2_instM_3d_asm_Np_T_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 558 files (0 read now, 558 from the cache)
+  MERRA-2: sw
+  merra2_tavgM_2d_rad_Nx_SWGDN_africa_10_40: 558 files (0 read now, 558 from the cache)
+  MERRA-2: cf
+  merra2_tavgM_2d_rad_Nx_CLDTOT_africa_10_40: 558 files (0 read now, 558 from the cache)
+  merra2_tavgM_2d_rad_Nx_CLDHGH_africa_10_40: 558 files (0 read now, 558 from the cache)
+  merra2_tavgM_2d_rad_Nx_CLDMID_africa_10_40: 558 files (0 read now, 558 from the cache)
+  merra2_tavgM_2d_rad_Nx_CLDLOW_africa_10_40: 558 files (0 read now, 558 from the cache)
+  MERRA-2: q850
+  merra2_instM_3d_asm_Np_RH_africa_10_40_850: 558 files (0 read now, 558 from the cache)
+  merra2_instM_3d_asm_Np_QV_africa_10_40_850: 558 files (0 read now, 558 from the cache)
+  MERRA-2: w300
+  merra2_instM_3d_asm_Np_OMEGA_omega_100-150-200-250-300-400-500-600-700-850-925-1000: 46 files (0 read now, 46 from the cache)
+  MERRA-2: chi200
+  merra2_instM_3d_asm_Np_U_global_200: 46 files (0 read now, 46 from the cache)
+  merra2_instM_3d_asm_Np_V_global_200: 46 files (0 read now, 46 from the cache)
+--- JRA-3Q ---
+  jra3q_tmp2m-hgt-an-gauss_southern_africa: 564 files (0 read now, 564 from the cache)
+  jra3q_grib_anl_p125_tmp_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 552 files (0 read now, 552 from the cache)
+  jra3q_grib_anl_p125_tmp_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 552 files (0 read now, 552 from the cache)
+  JRA-3Q: sw
+  jra3q_dswrf1have-sfc-fc-ll125_tropics: 565 files (0 read now, 565 from the cache)
+  JRA-3Q: cf
+  jra3q_tcdc-tcl-fc-ll125_africa_10_40: 565 files (0 read now, 565 from the cache)
+  jra3q_hcdc-hcl-fc-ll125_africa_10_40: 565 files (0 read now, 565 from the cache)
+  jra3q_mcdc-mcl-fc-ll125_africa_10_40: 565 files (0 read now, 565 from the cache)
+  jra3q_lcdc-lcl-fc-ll125_africa_10_40: 565 files (0 read now, 565 from the cache)
+  JRA-3Q: q850
+  jra3q_rh-pres-an-ll125_africa_10_40_850: 565 files (0 read now, 565 from the cache)
+  jra3q_spfh-pres-an-ll125_africa_10_40_850: 565 files (0 read now, 565 from the cache)
+  JRA-3Q: w300
+  jra3q_vvel-pres-an-ll125_omega_100-150-200-250-300-400-500-600-700-850-925-1000: 47 files (0 read now, 47 from the cache)
+  JRA-3Q: chi200
+  jra3q_vpot-pres-an-ll125_global_200: 47 files (0 read now, 47 from the cache)
+
+October temperature regressions, Southern Africa (10-40E, 35-10S) land means
+T = a + sum beta_i X_i + beta_time t;  std: °C per SD of the detrended predictor;
+contribution: beta_i x trend(X_i) (°C per decade); time: the trend not explained;
+* p < 0.05 (residual lag-1 n_eff); VIF > 5-10: the predictor's own beta is poorly determined
+
+2 m temperature, ERA5 (1980-2025, n = 46, n_eff = 46): R2 = 0.84, adj. R2 = 0.82, LOO R2 = 0.78; observed trend +0.452 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)             +0.114  +0.713   0.000*  8.6     +3.64   +0.414
+  Total cloud              -0.0112  -0.027   0.777   6.2     -1.57   +0.018
+  q (850 hPa)               +0.992  +0.424   0.001*  7.3    -0.209   -0.207
+  ω (300 hPa)                -0.18  -0.129   0.087   2.5    +0.224   -0.040
+  χ (200 hPa)               -0.014  -0.023   0.674   1.2     +0.24   -0.003
+  Time (residual trend)     +0.271           0.000*                  +0.271
+
+2 m temperature, MERRA-2 (1980-2025, n = 46, n_eff = 46): R2 = 0.51, adj. R2 = 0.43, LOO R2 = 0.32; observed trend +0.315 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            +0.0231  +0.173   0.271   4.0    -0.498   -0.011
+  Total cloud              -0.0516  -0.229   0.052   2.7     -1.73   +0.089
+  q (850 hPa)                +0.18  +0.076   0.563   2.8   -0.0129   -0.002
+  ω (300 hPa)               -0.201  -0.158   0.132   2.2    +0.293   -0.059
+  χ (200 hPa)              -0.0583  -0.095   0.292   1.3   +0.0558   -0.003
+  Time (residual trend)     +0.302           0.002*                  +0.302
+
+2 m temperature, JRA-3Q (1980-2025, n = 46, n_eff = 46): R2 = 0.75, adj. R2 = 0.71, LOO R2 = 0.65; observed trend +0.383 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)             +0.162  +0.840   0.000*  9.2     +1.25   +0.202
+  Total cloud              -0.0252  -0.085   0.498   4.8    -0.378   +0.010
+  q (850 hPa)                +1.69  +0.760   0.000*  9.1   -0.0235   -0.040
+  ω (300 hPa)              -0.0721  -0.050   0.539   2.1    +0.123   -0.009
+  χ (200 hPa)              -0.0129  -0.021   0.770   1.6   +0.0493   -0.001
+  Time (residual trend)      +0.22           0.000*                  +0.220
+
+850 hPa temperature, ERA5 (1980-2025, n = 46, n_eff = 46): R2 = 0.85, adj. R2 = 0.83, LOO R2 = 0.78; observed trend +0.475 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)             +0.129  +0.812   0.000*  8.6     +3.64   +0.471
+  Total cloud              -0.0124  -0.030   0.769   6.2     -1.57   +0.020
+  q (850 hPa)               +0.924  +0.395   0.003*  7.3    -0.209   -0.193
+  ω (300 hPa)               -0.262  -0.187   0.022*  2.5    +0.224   -0.059
+  χ (200 hPa)              -0.0198  -0.032   0.578   1.2     +0.24   -0.005
+  Time (residual trend)     +0.241           0.000*                  +0.241
+
+850 hPa temperature, MERRA-2 (1980-2025, n = 46, n_eff = 46): R2 = 0.55, adj. R2 = 0.48, LOO R2 = 0.37; observed trend +0.360 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            +0.0109  +0.082   0.625   4.0    -0.498   -0.005
+  Total cloud              -0.0673  -0.298   0.019*  2.7     -1.73   +0.117
+  q (850 hPa)               -0.077  -0.033   0.817   2.8   -0.0129   +0.001
+  ω (300 hPa)               -0.194  -0.152   0.174   2.2    +0.293   -0.057
+  χ (200 hPa)              -0.0795  -0.130   0.182   1.3   +0.0558   -0.004
+  Time (residual trend)     +0.309           0.003*                  +0.309
+
+850 hPa temperature, JRA-3Q (1980-2025, n = 46, n_eff = 46): R2 = 0.76, adj. R2 = 0.72, LOO R2 = 0.67; observed trend +0.337 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)             +0.186  +0.966   0.000*  9.2     +1.25   +0.232
+  Total cloud              -0.0549  -0.185   0.154   4.8    -0.378   +0.021
+  q (850 hPa)                +1.71  +0.770   0.000*  9.1   -0.0235   -0.040
+  ω (300 hPa)               -0.232  -0.161   0.059   2.1    +0.123   -0.028
+  χ (200 hPa)              -0.0161  -0.027   0.721   1.6   +0.0493   -0.001
+  Time (residual trend)     +0.154           0.009*                  +0.154
+
+300 hPa temperature, ERA5 (1980-2025, n = 46, n_eff = 39): R2 = 0.68, adj. R2 = 0.63, LOO R2 = 0.55; observed trend +0.344 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            -0.0388  -0.244   0.106   8.6     +3.64   -0.141
+  Total cloud               -0.131  -0.318   0.012*  6.2     -1.57   +0.205
+  q (850 hPa)              +0.0878  +0.037   0.795   7.3    -0.209   -0.018
+  ω (300 hPa)               -0.239  -0.171   0.072   2.5    +0.224   -0.054
+  χ (200 hPa)              -0.0156  -0.025   0.708   1.2     +0.24   -0.004
+  Time (residual trend)     +0.356           0.000*                  +0.356
+
+300 hPa temperature, MERRA-2 (1980-2025, n = 46, n_eff = 43): R2 = 0.70, adj. R2 = 0.65, LOO R2 = 0.58; observed trend +0.370 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            +0.0236  +0.177   0.143   4.0    -0.498   -0.012
+  Total cloud              -0.0267  -0.118   0.182   2.7     -1.73   +0.046
+  q (850 hPa)               +0.516  +0.219   0.035*  2.8   -0.0129   -0.007
+  ω (300 hPa)               -0.176  -0.138   0.086   2.2    +0.293   -0.052
+  χ (200 hPa)              -0.0697  -0.114   0.103   1.3   +0.0558   -0.004
+  Time (residual trend)     +0.397           0.000*                  +0.397
+
+300 hPa temperature, JRA-3Q (1980-2025, n = 46, n_eff = 45): R2 = 0.72, adj. R2 = 0.68, LOO R2 = 0.61; observed trend +0.398 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            -0.0273  -0.142   0.397   9.2     +1.25   -0.034
+  Total cloud              -0.0882  -0.297   0.021*  4.8    -0.378   +0.033
+  q (850 hPa)               +0.212  +0.095   0.585   9.1   -0.0235   -0.005
+  ω (300 hPa)               -0.182  -0.126   0.126   2.1    +0.123   -0.022
+  χ (200 hPa)              -0.0788  -0.130   0.078   1.6   +0.0493   -0.004
+  Time (residual trend)      +0.43           0.000*                  +0.430
+
+ERA5: correlations of the detrended predictors (1980-2025)
+          sw    cf  q850  w300  chi200
+sw      1.00 -0.82 -0.86  0.57    0.25
+cf     -0.82  1.00  0.77 -0.63   -0.27
+q850   -0.86  0.77  1.00 -0.69   -0.32
+w300    0.57 -0.63 -0.69  1.00    0.26
+chi200  0.25 -0.27 -0.32  0.26    1.00
+
+MERRA-2: correlations of the detrended predictors (1980-2025)
+          sw    cf  q850  w300  chi200
+sw      1.00 -0.67 -0.79  0.64    0.33
+cf     -0.67  1.00  0.61 -0.37   -0.46
+q850   -0.79  0.61  1.00 -0.52   -0.34
+w300    0.64 -0.37 -0.52  1.00    0.26
+chi200  0.33 -0.46 -0.34  0.26    1.00
+
+JRA-3Q: correlations of the detrended predictors (1980-2025)
+          sw    cf  q850  w300  chi200
+sw      1.00 -0.81 -0.92  0.58    0.23
+cf     -0.81  1.00  0.81 -0.59   -0.51
+q850   -0.92  0.81  1.00 -0.68   -0.28
+w300    0.58 -0.59 -0.68  1.00    0.30
+chi200  0.23 -0.51 -0.28  0.30    1.00
+
+Check (should be ~0):
+  ERA5 t2m: |trend - (sum of contributions + time)| = 3.7e-13
+  ERA5 t850: |trend - (sum of contributions + time)| = 8.1e-12
+  ERA5 t300: |trend - (sum of contributions + time)| = 2.4e-12
+  MERRA-2 t2m: |trend - (sum of contributions + time)| = 2.4e-13
+  MERRA-2 t850: |trend - (sum of contributions + time)| = 1.9e-12
+  MERRA-2 t300: |trend - (sum of contributions + time)| = 1.1e-12
+  JRA-3Q t2m: |trend - (sum of contributions + time)| = 6.1e-13
+  JRA-3Q t850: |trend - (sum of contributions + time)| = 5.0e-12
+  JRA-3Q t300: |trend - (sum of contributions + time)| = 4.5e-12
+
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/temperature_regression_box.png
+  ERA5 t2m: median R2 0.61, LOO 0.45
+  ERA5 t850: median R2 0.60, LOO 0.44
+  ERA5 t300: median R2 0.55, LOO 0.36
+  MERRA-2 t2m: median R2 0.37, LOO 0.11
+  MERRA-2 t850: median R2 0.39, LOO 0.14
+  MERRA-2 t300: median R2 0.55, LOO 0.37
+  JRA-3Q t2m: median R2 0.54, LOO 0.35
+  JRA-3Q t850: median R2 0.50, LOO 0.30
+  JRA-3Q t300: median R2 0.61, LOO 0.46
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_sensitivity_t2m.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_attribution_t2m.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_sensitivity_t850.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_attribution_t850.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_sensitivity_t300.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_attribution_t300.png
+
+Python version:
+Python 3.13.14
+
+Starting analysis...
+============================================
+--- ERA5 ---
+  era5_t_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 47 files (0 read now, 47 from the cache)
+  merra2_instM_3d_asm_Np_PS_southern_africa: 558 files (0 read now, 558 from the cache)
+  era5_t_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 47 files (0 read now, 47 from the cache)
+  ERA5: sw
+  ERA5: cf
+  merra2_instM_3d_asm_Np_PS_africa_10_40: 558 files (0 read now, 558 from the cache)
+  era5_cloud_layers_max_africa_10_40: 47 files (0 read now, 47 from the cache)
+  ERA5: q850
+  era5_r_africa_10_40_850: 47 files (0 read now, 47 from the cache)
+  era5_q_africa_10_40_850: 47 files (0 read now, 47 from the cache)
+  ERA5: w300
+  era5_w_omega_100-150-200-250-300-400-500-600-700-850-925-1000_m10: 47 files (0 read now, 47 from the cache)
+  ERA5: chi200
+--- MERRA-2 ---
+  merra2_instM_2d_asm_Nx_T2M_southern_africa: 559 files (0 read now, 559 from the cache)
+  merra2_instM_3d_asm_Np_T_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 558 files (0 read now, 558 from the cache)
+  merra2_instM_3d_asm_Np_T_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 558 files (0 read now, 558 from the cache)
+  MERRA-2: sw
+  merra2_tavgM_2d_rad_Nx_SWGDN_africa_10_40: 558 files (0 read now, 558 from the cache)
+  MERRA-2: cf
+  merra2_tavgM_2d_rad_Nx_CLDTOT_africa_10_40: 558 files (0 read now, 558 from the cache)
+  merra2_tavgM_2d_rad_Nx_CLDHGH_africa_10_40: 558 files (0 read now, 558 from the cache)
+  merra2_tavgM_2d_rad_Nx_CLDMID_africa_10_40: 558 files (0 read now, 558 from the cache)
+  merra2_tavgM_2d_rad_Nx_CLDLOW_africa_10_40: 558 files (0 read now, 558 from the cache)
+  MERRA-2: q850
+  merra2_instM_3d_asm_Np_RH_africa_10_40_850: 558 files (0 read now, 558 from the cache)
+  merra2_instM_3d_asm_Np_QV_africa_10_40_850: 558 files (0 read now, 558 from the cache)
+  MERRA-2: w300
+  merra2_instM_3d_asm_Np_OMEGA_omega_100-150-200-250-300-400-500-600-700-850-925-1000: 46 files (0 read now, 46 from the cache)
+  MERRA-2: chi200
+  merra2_instM_3d_asm_Np_U_global_200: 46 files (0 read now, 46 from the cache)
+  merra2_instM_3d_asm_Np_V_global_200: 46 files (0 read now, 46 from the cache)
+--- JRA-3Q ---
+  jra3q_tmp2m-hgt-an-gauss_southern_africa: 564 files (0 read now, 564 from the cache)
+  jra3q_grib_anl_p125_tmp_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 552 files (0 read now, 552 from the cache)
+  jra3q_grib_anl_p125_tmp_southern_africa_100-150-200-250-300-400-500-600-700-850-925-1000: 552 files (0 read now, 552 from the cache)
+  JRA-3Q: sw
+  jra3q_dswrf1have-sfc-fc-ll125_tropics: 565 files (0 read now, 565 from the cache)
+  JRA-3Q: cf
+  jra3q_tcdc-tcl-fc-ll125_africa_10_40: 565 files (0 read now, 565 from the cache)
+  jra3q_hcdc-hcl-fc-ll125_africa_10_40: 565 files (0 read now, 565 from the cache)
+  jra3q_mcdc-mcl-fc-ll125_africa_10_40: 565 files (0 read now, 565 from the cache)
+  jra3q_lcdc-lcl-fc-ll125_africa_10_40: 565 files (0 read now, 565 from the cache)
+  JRA-3Q: q850
+  jra3q_rh-pres-an-ll125_africa_10_40_850: 565 files (0 read now, 565 from the cache)
+  jra3q_spfh-pres-an-ll125_africa_10_40_850: 565 files (0 read now, 565 from the cache)
+  JRA-3Q: w300
+  jra3q_vvel-pres-an-ll125_omega_100-150-200-250-300-400-500-600-700-850-925-1000: 47 files (0 read now, 47 from the cache)
+  JRA-3Q: chi200
+  jra3q_vpot-pres-an-ll125_global_200: 47 files (0 read now, 47 from the cache)
+
+October temperature regressions, Southern Africa (10-40E, 35-10S) land means
+T = a + sum beta_i X_i + beta_time t;  std: °C per SD of the detrended predictor;
+contribution: beta_i x trend(X_i) (°C per decade); time: the trend not explained;
+* p < 0.05 (residual lag-1 n_eff); VIF > 5-10: the predictor's own beta is poorly determined
+
+2 m temperature, ERA5 (1980-2025, n = 46, n_eff = 46): R2 = 0.84, adj. R2 = 0.82, LOO R2 = 0.78; observed trend +0.452 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)             +0.114  +0.713   0.000*  8.6     +3.64   +0.414
+  Total cloud              -0.0112  -0.027   0.777   6.2     -1.57   +0.018
+  q (850 hPa)               +0.992  +0.424   0.001*  7.3    -0.209   -0.207
+  ω (300 hPa)                -0.18  -0.129   0.087   2.5    +0.224   -0.040
+  χ (200 hPa)               -0.014  -0.023   0.674   1.2     +0.24   -0.003
+  Time (residual trend)     +0.271           0.000*                  +0.271
+
+2 m temperature, MERRA-2 (1980-2025, n = 46, n_eff = 46): R2 = 0.51, adj. R2 = 0.43, LOO R2 = 0.32; observed trend +0.315 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            +0.0231  +0.173   0.271   4.0    -0.498   -0.011
+  Total cloud              -0.0516  -0.229   0.052   2.7     -1.73   +0.089
+  q (850 hPa)                +0.18  +0.076   0.563   2.8   -0.0129   -0.002
+  ω (300 hPa)               -0.201  -0.158   0.132   2.2    +0.293   -0.059
+  χ (200 hPa)              -0.0583  -0.095   0.292   1.3   +0.0558   -0.003
+  Time (residual trend)     +0.302           0.002*                  +0.302
+
+2 m temperature, JRA-3Q (1980-2025, n = 46, n_eff = 46): R2 = 0.75, adj. R2 = 0.71, LOO R2 = 0.65; observed trend +0.383 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)             +0.162  +0.840   0.000*  9.2     +1.25   +0.202
+  Total cloud              -0.0252  -0.085   0.498   4.8    -0.378   +0.010
+  q (850 hPa)                +1.69  +0.760   0.000*  9.1   -0.0235   -0.040
+  ω (300 hPa)              -0.0721  -0.050   0.539   2.1    +0.123   -0.009
+  χ (200 hPa)              -0.0129  -0.021   0.770   1.6   +0.0493   -0.001
+  Time (residual trend)      +0.22           0.000*                  +0.220
+
+850 hPa temperature, ERA5 (1980-2025, n = 46, n_eff = 46): R2 = 0.85, adj. R2 = 0.83, LOO R2 = 0.78; observed trend +0.475 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)             +0.129  +0.812   0.000*  8.6     +3.64   +0.471
+  Total cloud              -0.0124  -0.030   0.769   6.2     -1.57   +0.020
+  q (850 hPa)               +0.924  +0.395   0.003*  7.3    -0.209   -0.193
+  ω (300 hPa)               -0.262  -0.187   0.022*  2.5    +0.224   -0.059
+  χ (200 hPa)              -0.0198  -0.032   0.578   1.2     +0.24   -0.005
+  Time (residual trend)     +0.241           0.000*                  +0.241
+
+850 hPa temperature, MERRA-2 (1980-2025, n = 46, n_eff = 46): R2 = 0.55, adj. R2 = 0.48, LOO R2 = 0.37; observed trend +0.360 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            +0.0109  +0.082   0.625   4.0    -0.498   -0.005
+  Total cloud              -0.0673  -0.298   0.019*  2.7     -1.73   +0.117
+  q (850 hPa)               -0.077  -0.033   0.817   2.8   -0.0129   +0.001
+  ω (300 hPa)               -0.194  -0.152   0.174   2.2    +0.293   -0.057
+  χ (200 hPa)              -0.0795  -0.130   0.182   1.3   +0.0558   -0.004
+  Time (residual trend)     +0.309           0.003*                  +0.309
+
+850 hPa temperature, JRA-3Q (1980-2025, n = 46, n_eff = 46): R2 = 0.76, adj. R2 = 0.72, LOO R2 = 0.67; observed trend +0.337 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)             +0.186  +0.966   0.000*  9.2     +1.25   +0.232
+  Total cloud              -0.0549  -0.185   0.154   4.8    -0.378   +0.021
+  q (850 hPa)                +1.71  +0.770   0.000*  9.1   -0.0235   -0.040
+  ω (300 hPa)               -0.232  -0.161   0.059   2.1    +0.123   -0.028
+  χ (200 hPa)              -0.0161  -0.027   0.721   1.6   +0.0493   -0.001
+  Time (residual trend)     +0.154           0.009*                  +0.154
+
+300 hPa temperature, ERA5 (1980-2025, n = 46, n_eff = 39): R2 = 0.68, adj. R2 = 0.63, LOO R2 = 0.55; observed trend +0.344 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            -0.0388  -0.244   0.106   8.6     +3.64   -0.141
+  Total cloud               -0.131  -0.318   0.012*  6.2     -1.57   +0.205
+  q (850 hPa)              +0.0878  +0.037   0.795   7.3    -0.209   -0.018
+  ω (300 hPa)               -0.239  -0.171   0.072   2.5    +0.224   -0.054
+  χ (200 hPa)              -0.0156  -0.025   0.708   1.2     +0.24   -0.004
+  Time (residual trend)     +0.356           0.000*                  +0.356
+
+300 hPa temperature, MERRA-2 (1980-2025, n = 46, n_eff = 43): R2 = 0.70, adj. R2 = 0.65, LOO R2 = 0.58; observed trend +0.370 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            +0.0236  +0.177   0.143   4.0    -0.498   -0.012
+  Total cloud              -0.0267  -0.118   0.182   2.7     -1.73   +0.046
+  q (850 hPa)               +0.516  +0.219   0.035*  2.8   -0.0129   -0.007
+  ω (300 hPa)               -0.176  -0.138   0.086   2.2    +0.293   -0.052
+  χ (200 hPa)              -0.0697  -0.114   0.103   1.3   +0.0558   -0.004
+  Time (residual trend)     +0.397           0.000*                  +0.397
+
+300 hPa temperature, JRA-3Q (1980-2025, n = 46, n_eff = 45): R2 = 0.72, adj. R2 = 0.68, LOO R2 = 0.61; observed trend +0.398 °C per decade
+  term                        beta     std       p   VIF  trend(X)  contrib
+  SW↓ (surface)            -0.0273  -0.142   0.397   9.2     +1.25   -0.034
+  Total cloud              -0.0882  -0.297   0.021*  4.8    -0.378   +0.033
+  q (850 hPa)               +0.212  +0.095   0.585   9.1   -0.0235   -0.005
+  ω (300 hPa)               -0.182  -0.126   0.126   2.1    +0.123   -0.022
+  χ (200 hPa)              -0.0788  -0.130   0.078   1.6   +0.0493   -0.004
+  Time (residual trend)      +0.43           0.000*                  +0.430
+
+ERA5: correlations of the detrended predictors (1980-2025)
+          sw    cf  q850  w300  chi200
+sw      1.00 -0.82 -0.86  0.57    0.25
+cf     -0.82  1.00  0.77 -0.63   -0.27
+q850   -0.86  0.77  1.00 -0.69   -0.32
+w300    0.57 -0.63 -0.69  1.00    0.26
+chi200  0.25 -0.27 -0.32  0.26    1.00
+
+MERRA-2: correlations of the detrended predictors (1980-2025)
+          sw    cf  q850  w300  chi200
+sw      1.00 -0.67 -0.79  0.64    0.33
+cf     -0.67  1.00  0.61 -0.37   -0.46
+q850   -0.79  0.61  1.00 -0.52   -0.34
+w300    0.64 -0.37 -0.52  1.00    0.26
+chi200  0.33 -0.46 -0.34  0.26    1.00
+
+JRA-3Q: correlations of the detrended predictors (1980-2025)
+          sw    cf  q850  w300  chi200
+sw      1.00 -0.81 -0.92  0.58    0.23
+cf     -0.81  1.00  0.81 -0.59   -0.51
+q850   -0.92  0.81  1.00 -0.68   -0.28
+w300    0.58 -0.59 -0.68  1.00    0.30
+chi200  0.23 -0.51 -0.28  0.30    1.00
+
+Check (should be ~0):
+  ERA5 t2m: |trend - (sum of contributions + time)| = 3.7e-13
+  ERA5 t850: |trend - (sum of contributions + time)| = 8.1e-12
+  ERA5 t300: |trend - (sum of contributions + time)| = 2.4e-12
+  MERRA-2 t2m: |trend - (sum of contributions + time)| = 2.4e-13
+  MERRA-2 t850: |trend - (sum of contributions + time)| = 1.9e-12
+  MERRA-2 t300: |trend - (sum of contributions + time)| = 1.1e-12
+  JRA-3Q t2m: |trend - (sum of contributions + time)| = 6.1e-13
+  JRA-3Q t850: |trend - (sum of contributions + time)| = 5.0e-12
+  JRA-3Q t300: |trend - (sum of contributions + time)| = 4.5e-12
+
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/temperature_regression_box.png
+  ERA5 t2m: median R2 0.61, LOO 0.45
+  ERA5 t850: median R2 0.60, LOO 0.44
+  ERA5 t300: median R2 0.55, LOO 0.36
+  MERRA-2 t2m: median R2 0.37, LOO 0.11
+  MERRA-2 t850: median R2 0.39, LOO 0.14
+  MERRA-2 t300: median R2 0.55, LOO 0.37
+  JRA-3Q t2m: median R2 0.54, LOO 0.35
+  JRA-3Q t850: median R2 0.50, LOO 0.30
+  JRA-3Q t300: median R2 0.61, LOO 0.46
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_sensitivity_t2m.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_attribution_t2m.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_sensitivity_t850.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_attribution_t850.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_sensitivity_t300.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_regression/regression_attribution_t300.png
+
+============================================
+Finished: Wed 25 Nov 12:29:34 UTC 2026
+============================================

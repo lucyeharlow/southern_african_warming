@@ -1,0 +1,118 @@
+============================================
+CHIRTS overlay job
+Job ID: 1085152
+Node: ouce-cn55
+Started: Wed 25 Nov 15:07:00 UTC 2026
+============================================
+ERA5: max |beta_D - (beta_SA - beta_tropics)| = 1.67e-16 °C/decade (0 up to rounding: same years, linear OLS)
+MERRA-2: max |beta_D - (beta_SA - beta_tropics)| = 2.29e-16 °C/decade (0 up to rounding: same years, linear OLS)
+JRA-3Q: max |beta_D - (beta_SA - beta_tropics)| = 2.50e-16 °C/decade (0 up to rounding: same years, linear OLS)
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_levels/sa_minus_tropics/ta_sa_minus_tropics_month_level.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_levels/sa_minus_tropics/ta_sa_minus_tropics_oct.png
+
+October: Southern Africa (10-40E, 35-10S) minus tropics (30S-30N), land above the ground, °C per decade
+D = T_SA - T_tropics; * p < 0.05 (lag-1 n_eff); levels below the box's ground left out
+
+ERA5 (1980-2025)
+  hPa   beta_SA  beta_trop    beta_D    95% CI     p_D
+  100    -0.183     -0.111   -0.072  ±  0.127   0.260
+  150    +0.140     +0.233   -0.093* ±  0.080   0.024
+  200    +0.209     +0.287   -0.078  ±  0.088   0.083
+  250    +0.313     +0.317   -0.004  ±  0.092   0.932
+  300    +0.344     +0.327   +0.017  ±  0.088   0.693
+  400    +0.301     +0.293   +0.008  ±  0.081   0.833
+  500    +0.207     +0.212   -0.005  ±  0.068   0.881
+  600    +0.291     +0.187   +0.104* ±  0.068   0.004
+  700    +0.396     +0.215   +0.181* ±  0.090   0.000
+  850    +0.475     +0.276   +0.199* ±  0.131   0.004
+  largest SA excess: 850 hPa, +0.199 °C per decade (p = 0.004)
+
+MERRA-2 (1980-2025)
+  hPa   beta_SA  beta_trop    beta_D    95% CI     p_D
+  100    -0.254     -0.172   -0.081  ±  0.131   0.220
+  150    +0.174     +0.282   -0.108* ±  0.077   0.007
+  200    +0.318     +0.386   -0.068  ±  0.087   0.122
+  250    +0.316     +0.344   -0.028  ±  0.092   0.541
+  300    +0.370     +0.328   +0.042  ±  0.089   0.352
+  400    +0.361     +0.278   +0.083* ±  0.081   0.045
+  500    +0.231     +0.192   +0.038  ±  0.068   0.263
+  600    +0.262     +0.172   +0.090* ±  0.066   0.008
+  700    +0.351     +0.242   +0.110* ±  0.091   0.020
+  850    +0.360     +0.282   +0.078  ±  0.130   0.230
+  largest SA excess: 700 hPa, +0.110 °C per decade (p = 0.020)
+
+JRA-3Q (1980-2025)
+  hPa   beta_SA  beta_trop    beta_D    95% CI     p_D
+  100    -0.455     -0.362   -0.092  ±  0.116   0.117
+  150    -0.025     +0.102   -0.127* ±  0.075   0.001
+  200    +0.215     +0.315   -0.100* ±  0.079   0.015
+  250    +0.372     +0.373   -0.001  ±  0.092   0.981
+  300    +0.398     +0.364   +0.034  ±  0.091   0.453
+  400    +0.328     +0.286   +0.042  ±  0.085   0.326
+  500    +0.264     +0.234   +0.029  ±  0.067   0.389
+  600    +0.276     +0.197   +0.079* ±  0.066   0.021
+  700    +0.292     +0.217   +0.075  ±  0.086   0.084
+  850    +0.337     +0.236   +0.101  ±  0.127   0.118
+  largest SA excess: 850 hPa, +0.101 °C per decade (p = 0.118)
+
+
+Python version:
+Python 3.13.14
+
+Starting analysis...
+============================================
+ERA5: max |beta_D - (beta_SA - beta_tropics)| = 1.67e-16 °C/decade (0 up to rounding: same years, linear OLS)
+MERRA-2: max |beta_D - (beta_SA - beta_tropics)| = 2.29e-16 °C/decade (0 up to rounding: same years, linear OLS)
+JRA-3Q: max |beta_D - (beta_SA - beta_tropics)| = 2.50e-16 °C/decade (0 up to rounding: same years, linear OLS)
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_levels/sa_minus_tropics/ta_sa_minus_tropics_month_level.png
+Saved: /hn01-home/jesu4127/southern_african_warming/results/temperature_levels/sa_minus_tropics/ta_sa_minus_tropics_oct.png
+
+October: Southern Africa (10-40E, 35-10S) minus tropics (30S-30N), land above the ground, °C per decade
+D = T_SA - T_tropics; * p < 0.05 (lag-1 n_eff); levels below the box's ground left out
+
+ERA5 (1980-2025)
+  hPa   beta_SA  beta_trop    beta_D    95% CI     p_D
+  100    -0.183     -0.111   -0.072  ±  0.127   0.260
+  150    +0.140     +0.233   -0.093* ±  0.080   0.024
+  200    +0.209     +0.287   -0.078  ±  0.088   0.083
+  250    +0.313     +0.317   -0.004  ±  0.092   0.932
+  300    +0.344     +0.327   +0.017  ±  0.088   0.693
+  400    +0.301     +0.293   +0.008  ±  0.081   0.833
+  500    +0.207     +0.212   -0.005  ±  0.068   0.881
+  600    +0.291     +0.187   +0.104* ±  0.068   0.004
+  700    +0.396     +0.215   +0.181* ±  0.090   0.000
+  850    +0.475     +0.276   +0.199* ±  0.131   0.004
+  largest SA excess: 850 hPa, +0.199 °C per decade (p = 0.004)
+
+MERRA-2 (1980-2025)
+  hPa   beta_SA  beta_trop    beta_D    95% CI     p_D
+  100    -0.254     -0.172   -0.081  ±  0.131   0.220
+  150    +0.174     +0.282   -0.108* ±  0.077   0.007
+  200    +0.318     +0.386   -0.068  ±  0.087   0.122
+  250    +0.316     +0.344   -0.028  ±  0.092   0.541
+  300    +0.370     +0.328   +0.042  ±  0.089   0.352
+  400    +0.361     +0.278   +0.083* ±  0.081   0.045
+  500    +0.231     +0.192   +0.038  ±  0.068   0.263
+  600    +0.262     +0.172   +0.090* ±  0.066   0.008
+  700    +0.351     +0.242   +0.110* ±  0.091   0.020
+  850    +0.360     +0.282   +0.078  ±  0.130   0.230
+  largest SA excess: 700 hPa, +0.110 °C per decade (p = 0.020)
+
+JRA-3Q (1980-2025)
+  hPa   beta_SA  beta_trop    beta_D    95% CI     p_D
+  100    -0.455     -0.362   -0.092  ±  0.116   0.117
+  150    -0.025     +0.102   -0.127* ±  0.075   0.001
+  200    +0.215     +0.315   -0.100* ±  0.079   0.015
+  250    +0.372     +0.373   -0.001  ±  0.092   0.981
+  300    +0.398     +0.364   +0.034  ±  0.091   0.453
+  400    +0.328     +0.286   +0.042  ±  0.085   0.326
+  500    +0.264     +0.234   +0.029  ±  0.067   0.389
+  600    +0.276     +0.197   +0.079* ±  0.066   0.021
+  700    +0.292     +0.217   +0.075  ±  0.086   0.084
+  850    +0.337     +0.236   +0.101  ±  0.127   0.118
+  largest SA excess: 850 hPa, +0.101 °C per decade (p = 0.118)
+
+
+============================================
+Finished: Wed 25 Nov 15:07:13 UTC 2026
+============================================

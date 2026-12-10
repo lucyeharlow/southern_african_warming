@@ -2,9 +2,9 @@
 #SBATCH --job-name=temperature_levels_monthly
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=125gb
+#SBATCH --mem=64gb
 #SBATCH --time=0-06:00:00
-#SBATCH --partition=Short
+#SBATCH --partition=Long
 #SBATCH --mail-type=START,END,FAIL
 #SBATCH --mail-user=katcutain@hotmail.com
 #SBATCH --output=/soge-home/users/jesu4127/southern_african_warming/src/logs/temperature_levels_monthly_%j.out
@@ -20,7 +20,7 @@ echo "Started: $(date)"
 echo "============================================"
 
 WORKDIR="/soge-home/users/jesu4127/southern_african_warming/src"
-/hn01-home/jesu4127/micromamba/envs/myenv/bin/python "$WORKDIR/temperature_levels_monthly.py"
+/hn01-home/jesu4127/micromamba/envs/myenv/bin/python "$WORKDIR/temperature_levels.py"
 
 echo
 echo "Python version:"
@@ -30,7 +30,7 @@ echo
 echo "Starting analysis..."
 echo "============================================"
 
-python "$WORKDIR/temperature_levels_monthly.py"
+python "$WORKDIR/temperature_levels.py" regions
 
 echo
 echo "============================================"

@@ -6,15 +6,16 @@ month from the same data files.)
 Run:  python temperature_levels.py            compute (if the data files are missing) and plot
       python temperature_levels.py compute    re-read the raw data and rewrite the data files
       python temperature_levels.py plot       plot from the data files only
+      python temperature_levels.py regions    compute only the tropics and globe means, then plot
 
 FIGURES  results/temperature_levels/<month>/
   ta_levels_maps_<month>_<dataset>.png  one figure per dataset: a trend map for every level
            in LEVELS (top left 100 hPa ... bottom right 1000 hPa); one colour scale shared by
            the three datasets' figures; black dots: significant (FDR q = 0.10 over the land
            cells of each map); white: below the ground or sea
-  ta_levels_profile_<month>.png  a) box-mean trend profiles of the three datasets (filled
-           markers: p < 0.05 for the regional series); b-d) latitude-pressure sections of the
-           trend of the 10-40E land mean (dots: FDR q = 0.10 over each section)
+  ta_levels_by_level_<month>.png  the trends-by-level figure (temperature_levels_profile.py:
+           profiles, sections and box-mean anomaly Hovmoellers, levels evenly spaced, ground
+           masked) and its warming table
   ta_levels_summary.csv  box-mean trend and p per dataset, month and level
 
 METHOD (stats.py, masks.py, as humidity_trends.py and rh_decomposition.py)
@@ -31,8 +32,14 @@ DATA (the temperature folders of rh_decomposition.py)
   JRA-3Q   JRA3Q_T_SOURCE: "grib" = anl_p125_tmp 6-hourly GRIB (config.RAW['jra3q_grib']),
            "netcdf" = tmp-pres-an-ll125
   Levels in LEVELS that a dataset does not have are reported and left out of its panels.
+TROPICS AND GLOBE (REGIONS_EXTRA: 30S-30N and the globe): land
+  (REGION_LAND_ONLY) above the ground, cos-latitude weighted, the means taken as each file is
+  read; OLS trend of each month and level.
+  data/temperature_levels/ta_levels_regions_<dataset>.nc: series (year, month, region, lev),
+  trend, p (month, region, lev)
 DATA FILES  data/temperature_levels/ta_levels_<dataset>.nc
-  trend, p, sig (month, lev, lat, lon); box_trend, box_p (month, lev); sec_trend, sec_p,
+  trend, p, sig (month, lev, lat, lon); box_trend, box_p (month, lev); box_anom (year,
+  month, lev: box-mean anomaly from the config.BASELINE climatology); sec_trend, sec_p,
   sec_sig (month, lev, lat)
 """
 from __future__ import annotations
@@ -40,6 +47,7 @@ from __future__ import annotations
 import calendar
 import glob
 import os
+import re
 import sys
 
 import numpy as np
@@ -144,11 +152,14 @@ def compute():
         T = T.astype("float64")
         st = stats.ols_stats(T)
         sig = stats.fdr_maps(st.p, over=("lat", "lon"))
-        box = stats.ols_stats(stats.regional_series(rd.cut(T, BOX)))
+        series = stats.regional_series(rd.cut(T, BOX))              # (year, month, lev)
+        box = stats.ols_stats(series)
+        anom = stats.anomalies(series)                              # config.BASELINE
         sec = stats.ols_stats(stats.complete(T).mean("lon"))
         sec_sig = stats.fdr_maps(sec.p, over=("lev", "lat"))
         ds = xr.Dataset({"trend": st.trend.astype("float32"), "p": st.p.astype("float32"),
                          "sig": sig, "box_trend": box.trend, "box_p": box.p,
+                         "box_anom": anom.astype("float32"),
                          "sec_trend": sec.trend.astype("float32"), "sec_p": sec.p.astype("float32"),
                          "sec_sig": sec_sig})
         ds.attrs = {"dataset": name, "units": "degC per decade",
@@ -158,6 +169,169 @@ def compute():
         txt = ", ".join(f"{int(l)}: {float(t):+.2f}{'*' if float(p) < P_PROFILE else ''}"
                         for l, t, p in zip(o.lev.values, o.box_trend.values, o.box_p.values))
         rd.log(f"  {calendar.month_abbr[MONTH]} box means (°C/decade, * p < {P_PROFILE}): {txt}")
+    compute_regions()
+
+
+# ---------------------------------------------------------------- tropics and globe
+# Area means are taken as each file is read (the global fields are never kept), over land
+# (REGION_LAND_ONLY, as the Southern Africa box and temperature_regions.py) above the ground
+# (MERRA-2 climatological surface pressure of the month), cos-latitude weighted.
+REGIONS_EXTRA = [("tropics_30", "Tropics (30°S-30°N)"), ("global", "Globe")]
+REGION_LAND_ONLY = True
+_PSC = None                       # global surface-pressure climatology (set in compute_regions)
+_GRID = {}
+
+
+def regions_file(name):
+    return config.DATA / OUT / f"ta_levels_regions_{name.replace('-', '')}.nc"
+
+
+def _grid(lat, lon):
+    """(base weights, surface pressure (month, lat, lon), {region: inside}) on a grid."""
+    key = (lat.size, lon.size, round(float(lat[0]), 3), round(float(lon[0]), 3))
+    if key not in _GRID:
+        base = np.cos(np.deg2rad(lat))[:, None] * np.ones(lon.size)
+        if REGION_LAND_ONLY:
+            base = base * np.asarray(masks.land_mask(lat, lon), float)
+        psg = (_PSC.interp(lat=lat, lon=lon, kwargs={"fill_value": None}).values
+               if config.MASK_BELOW_GROUND else None)
+        inside = {}
+        for r, _ in REGIONS_EXTRA:
+            b = config.REGIONS[r]
+            inside[r] = (((lat >= b["lat"][0]) & (lat <= b["lat"][1]))[:, None]
+                         & ((lon >= b["lon"][0]) & (lon <= b["lon"][1]))[None, :])
+        _GRID[key] = (base, psg, inside)
+    return _GRID[key]
+
+
+def _means(field, lat, lon, levs, month):
+    """field (lev, lat, lon) -> (region, lev) area means."""
+    base, psg, inside = _grid(np.asarray(lat, float), np.asarray(lon, float))
+    v = np.asarray(field, float)
+    above = (np.asarray(levs, float)[:, None, None] <= psg[month - 1][None]) if psg is not None \
+        else np.ones(v.shape, bool)
+    out = np.full((len(REGIONS_EXTRA), v.shape[0]), np.nan)
+    for i, (r, _) in enumerate(REGIONS_EXTRA):
+        w = (base * inside[r])[None] * above
+        w = np.where(np.isfinite(v), w, 0.0)
+        tot = w.sum(axis=(1, 2))
+        with np.errstate(invalid="ignore", divide="ignore"):
+            out[i] = np.where(tot > 0, np.nansum(w * np.nan_to_num(v), axis=(1, 2)) / tot, np.nan)
+    return out
+
+
+def _as_da(arr, levs, extra=None):
+    da = xr.DataArray(arr, dims=("region", "lev"),
+                      coords={"region": [r for r, _ in REGIONS_EXTRA], "lev": np.asarray(levs, float)})
+    return da if extra is None else da.expand_dims(extra)
+
+
+def load_regions(name):
+    """(year, month, region, lev) tropics and global mean T (K)."""
+    lev = available(name)
+    tag = (f"ta_regions_{'land' if REGION_LAND_ONLY else 'all'}_"
+           f"{'_'.join(r for r, _ in REGIONS_EXTRA)}_{name.replace('-', '')}{rd._levtag(lev)}")
+    if name == "ERA5":
+        files = {}
+        for f in sorted(glob.glob(str(config.RAW["era5"] / "global/temperature/global_temperature_*.nc"))):
+            m = re.search(r"(\d{4})\.nc$", f)
+            if m:
+                files[int(m[1])] = f
+
+        def read(path, y):
+            with xr.open_dataset(path) as ds:
+                da = rd.pick_levels(rd.standardise(ds["t"]), lev)
+                out = []
+                for i in range(da.sizes["time"]):
+                    t = da.time.values[i]
+                    f = rd.clean(da.isel(time=i)).transpose("lev", "lat", "lon")
+                    out.append(_means(f.values, f.lat.values, f.lon.values, f.lev.values,
+                                      int(pd.Timestamp(t).month)))
+                return xr.DataArray(np.array(out), dims=("time", "region", "lev"),
+                                    coords={"time": da.time.values,
+                                            "region": [r for r, _ in REGIONS_EXTRA],
+                                            "lev": da.lev.values.astype(float)})
+        _grid_from_first(files, name)
+        return rd.from_months(rd.per_month(rd.cached(tag, files, read)))
+    if name == "MERRA-2":
+        files = rd.merra2_files("instM_3d_asm_Np")
+
+        def read(path, y, m):
+            with xr.open_dataset(path) as ds:
+                da = rd.clean(rd.pick_levels(rd.standardise(ds["T"]), lev))
+                if "time" in da.dims:
+                    da = da.isel(time=0, drop=True)
+                da = da.transpose("lev", "lat", "lon")
+                return _as_da(_means(da.values, da.lat.values, da.lon.values, da.lev.values, m),
+                              da.lev.values)
+        _grid_from_first(files, name)
+        return rd.from_months(rd.cached(tag, files, read))
+    # JRA-3Q (1.25 degrees): the global monthly fields are small enough to go through readers
+    T = (rd.jra3q_grib(str(config.RAW["jra3q_grib"] / "anl_p125_tmp"), "anl_p125_tmp",
+                       "global", lev=lev, years=config.YEARS["JRA-3Q"])
+         if JRA3Q_T_SOURCE == "grib" else
+         rd.jra3q("tmp-pres-an-ll125", "tmp-pres-an-ll125", "global", lev=lev))
+    if "lev" not in T.dims:
+        T = T.expand_dims(lev=[float(lev[0])])
+    T = T.transpose("year", "month", "lev", "lat", "lon")
+    out = np.full((T.sizes["year"], 12, len(REGIONS_EXTRA), T.sizes["lev"]), np.nan)
+    for iy in range(T.sizes["year"]):
+        for im in range(12):
+            f = T.isel(year=iy, month=im)
+            out[iy, im] = _means(f.values, T.lat.values, T.lon.values, T.lev.values, im + 1)
+    return xr.DataArray(out, dims=("year", "month", "region", "lev"),
+                        coords={"year": T.year, "month": T.month,
+                                "region": [r for r, _ in REGIONS_EXTRA],
+                                "lev": T.lev.values.astype(float)})
+
+
+def _grid_from_first(files, name):
+    """Build the weights for the dataset's grid before the reading processes fork."""
+    try:
+        path = next(iter(files.values()))
+        with xr.open_dataset(path) as ds:
+            da = rd.standardise(ds["t" if name == "ERA5" else "T"])
+            _grid(da.lat.values.astype(float), da.lon.values.astype(float))
+    except Exception as e:
+        rd.log(f"  [WARN] {name}: grid weights not prepared ({type(e).__name__}: {e})")
+
+
+def compute_regions():
+    """Tropics and global mean T on every level, their OLS trends: regions_file(name)."""
+    global _PSC
+    (config.DATA / OUT).mkdir(parents=True, exist_ok=True)
+    _PSC = rd.surface_pressure_clim("global") if config.MASK_BELOW_GROUND else None
+    for name in NAMES:
+        rd.log(f"--- {name}: tropics and globe ---")
+        s = load_regions(name)
+        s = s.assign_coords(lev=np.round(s.lev.values.astype(float)))
+        s = stats.select_years(s.rename(f"{name} region T"), config.YEARS[name])
+        st = stats.ols_stats(s)
+        ds = xr.Dataset({"series": s.astype("float32"), "trend": st.trend, "p": st.p})
+        ds.attrs = {"dataset": name, "units": "K (series), degC per decade (trend)",
+                    "land_only": int(REGION_LAND_ONLY),
+                    "years": f"{config.YEARS[name][0]}-{config.YEARS[name][1]}"}
+        ds.to_netcdf(regions_file(name))
+        o = ds.sel(month=MONTH)
+        for r, lab in REGIONS_EXTRA:
+            q = o.sel(region=r)
+            txt = ", ".join(f"{int(l)}: {float(t):+.2f}{'*' if float(p) < P_PROFILE else ''}"
+                            for l, t, p in zip(q.lev.values, q.trend.values, q.p.values))
+            rd.log(f"  {calendar.month_abbr[MONTH]} {lab}: {txt}")
+
+
+def read_regions():
+    """{name: Dataset} of the tropics/globe files that exist and hold REGIONS_EXTRA."""
+    out, want = {}, {r for r, _ in REGIONS_EXTRA}
+    for n in NAMES:
+        if regions_file(n).exists():
+            d = xr.load_dataset(regions_file(n))
+            if want <= set(d.region.values):
+                out[n] = d
+            else:
+                print(f"[WARN] {regions_file(n).name} holds {list(d.region.values)}, not "
+                      f"{sorted(want)}: run 'python temperature_levels.py regions'", flush=True)
+    return out
 
 
 def read_all():
@@ -229,79 +403,6 @@ def plot_maps(res, month, norm):
                                       f"{name.replace('-', '')}.png")
 
 
-def pressure_axis(ax, label=True):
-    ax.set_yscale("log")
-    ax.set_ylim(max(LEVELS) + 25, min(LEVELS) - 5)
-    ax.set_yticks(LEVELS)
-    ax.set_yticklabels(["" if l == 925 else str(l) for l in LEVELS])   # crowded at 925
-    ax.minorticks_off()
-    ax.tick_params(labelsize=config.FS["tick"], length=2, labelleft=label)
-    if label:
-        ax.set_ylabel("Pressure (hPa)", fontsize=config.FS["label"])
-
-
-def plot_profile(res, month, sec_norm, xlim=None):
-    from matplotlib.lines import Line2D
-    fs, W = config.FS, config.WIDTH["full"]
-    left, gap, right = 0.55, 0.12, 0.1
-    pw0 = 1.55
-    pw = (W - left - pw0 - 0.45 - 2 * gap - right) / 3
-    top, h = 0.5, 2.6
-    H = top + h + 1.45
-    fig, at = ps.figure("full", H)
-    # a) box-mean profiles
-    ax = at(left, top, pw0, h)
-    for name, d in res.items():
-        o = d.sel(month=month)
-        lev, t, p = o.lev.values, o.box_trend.values, o.box_p.values
-        ax.plot(t, lev, color=ps.colour(name), lw=1.2, zorder=3)
-        s = p < P_PROFILE
-        ax.scatter(t[s], lev[s], s=16, color=ps.colour(name), edgecolor="black", lw=0.4, zorder=4)
-        ax.scatter(t[~s], lev[~s], s=16, facecolor="white", edgecolor=ps.colour(name), lw=0.9,
-                   zorder=4)
-    ax.axvline(0, color="black", lw=0.6)
-    if xlim is not None:
-        ax.set_xlim(*xlim)
-    ax.grid(alpha=0.3, lw=0.4)
-    pressure_axis(ax)
-    ax.set_xlabel(f"Box-mean trend\n({UNIT})", fontsize=fs["label"])
-    ax.set_title("10-40°E, 35-10°S, land", fontsize=fs["small"], pad=3)
-    ps.letter(ax, 0)
-    h_ = [Line2D([], [], color=ps.colour(n), lw=1.2, marker="o", markersize=3.5,
-                 markeredgecolor="black", markeredgewidth=0.4,
-                 label=f"{ps.label(n)} ({d.attrs['years']})") for n, d in res.items()]
-    h_ += [Line2D([], [], ls="none", marker="o", markersize=3.5, markerfacecolor="white",
-                  markeredgecolor="0.3", label=f"p ≥ {P_PROFILE}")]
-    fig.legend(handles=h_, loc="upper left", bbox_to_anchor=(0.05 / W, 1 - (top + h + 0.62) / H),
-               ncol=1, frameon=False, fontsize=fs["small"], handlelength=1.6, labelspacing=0.3)
-    # b-d) latitude-pressure sections of the 10-40E land mean
-    x0 = left + pw0 + 0.45
-    for i, name in enumerate(NAMES):
-        ax = at(x0 + i * (pw + gap), top, pw, h)
-        ax.set_facecolor("0.85")                                # below the ground / no land
-        if name in res:
-            o = res[name].sel(month=month)
-            lat, lev = o.lat.values, o.lev.values
-            ax.pcolormesh(lat, lev, o.sec_trend.values, cmap=CMAP, norm=sec_norm,
-                          shading="nearest", rasterized=True, zorder=1)
-            ps.section_dots(ax, lat, lev, o.sec_sig.values, np.isfinite(o.sec_trend.values))
-            ax.set_title(f"{ps.label(name)}", fontsize=fs["small"], fontweight="bold",
-                         color=ps.colour(name), pad=3)
-        r = config.REGIONS[BOX]
-        ax.set_xlim(*r["lat"])
-        ax.set_xticks([-30, -20])
-        ax.set_xticklabels(["30°S", "20°S"])
-        pressure_axis(ax, label=False)
-        ps.letter(ax, i + 1)
-        if i == 1:
-            ax.set_xlabel("Latitude (10-40°E land mean)", fontsize=fs["label"])
-    ps.colourbar(fig, at(x0 + 0.2, top + h + 0.55, 3 * pw + 2 * gap - 0.4, 0.1), sec_norm, CMAP,
-                 f"Trend ({UNIT}); dots: FDR q = 0.10")
-    ps.text(fig, W / 2, top - 0.36, f"{calendar.month_name[month]} temperature trends by level",
-            ha="center", fontsize=fs["title"], fontweight="bold")
-    ps.save(fig, fig_dir(month) / f"ta_levels_profile_{calendar.month_abbr[month].lower()}.png")
-
-
 def profile_xlim(res, months):
     v = [abs(float(x)) for d in res.values() for m in months
          for x in d.box_trend.sel(month=m).values if np.isfinite(x)]
@@ -309,11 +410,14 @@ def profile_xlim(res, months):
     return -lim, lim
 
 
-def plot_month(res, month, norm=None, sec_norm=None, xlim=None):
+def plot_month(res, month, norm=None, sec_norm=None, xlim=None, anom_norm=None):
+    import temp_levels_profile as tp            # the trends-by-level figure
     plot_maps(res, month, norm or norm_for(res, [month]))
-    sec_norm = sec_norm or ps.sym_norm([d.sec_trend.sel(month=month).values for d in res.values()],
-                                       cmap=CMAP)
-    plot_profile(res, month, sec_norm, xlim)
+    regs, g = read_regions(), tp.ground()
+    xlim = xlim or tp.regions_xlim(res, regs, [month])
+    tp.plot_month(res, month, g, sec_norm, xlim, anom_norm, regs)
+    tp.plot_regions(res, regs, month, g, xlim)
+    tp.warming_table(res, month, g, regs)
 
 
 def plot():
@@ -325,6 +429,8 @@ def plot():
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else ""
-    if what == "compute" or (what != "plot" and not all(data_file(n).exists() for n in NAMES)):
+    if what == "regions":                       # tropics and globe only (the box is done)
+        compute_regions()
+    elif what == "compute" or (what != "plot" and not all(data_file(n).exists() for n in NAMES)):
         compute()
     plot()
